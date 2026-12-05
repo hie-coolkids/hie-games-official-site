@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>魂の共鳴：真の没入体験</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: linear-gradient(45deg, #0f0f23, #1a1a2e, #16213e);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .soul-circle {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1), rgba(138,43,226,0.1), rgba(0,191,255,0.1));
+            border: 2px solid rgba(255,255,255,0.3);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 4s infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .soul-circle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px rgba(255,215,0,0.5);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .inner-light {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8), rgba(255,215,0,0.3));
+            animation: innerGlow 3s infinite alternate;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            color: #1a1a2e;
+            font-weight: 700;
+        }
+        
+        @keyframes innerGlow {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .title {
+            font-size: 2.5em;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FF69B4, #8A2BE2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1s forwards;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .wisdom-text {
+            font-size: 1.1em;
+            color: rgba(255,255,255,0.9);
+            text-align: center;
+            max-width: 800px;
+            line-height: 1.8;
+            margin-top: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 2s forwards;
+        }
+        
+        .experience-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9em;
+            z-index: 10;
+        }
+        
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(45deg, #FFD700, #8A2BE2);
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            animation: ripple 1s ease-out;
+            pointer-events: none;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        .hidden-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1em;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            text-align: center;
+            max-width: 300px;
+            line-height: 1.6;
+        }
+        
+        .soul-circle:hover .hidden-message {
+            opacity: 1;
+        }
+        
+        .soul-circle:hover .inner-light {
+            opacity: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2em;
+            }
+            
+            .soul-circle {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .inner-light {
+                width: 120px;
+                height: 120px;
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="floating-elements"></div>
+    <div class="experience-counter">
+        体験開始から <span id="timer">0</span> 秒
+    </div>
+    
+    <div class="container">
+        <h1 class="title">無限の可能性への扉</h1>
+        <p class="subtitle">
+            この瞬間、あなたの魂は宇宙と共鳴しています。<br>
+            下の光に触れて、あなたの真の力を感じてください。
+        </p>
+        
+        <div class="soul-circle" onclick="createRipple(event)">
+            <div class="inner-light">✨</div>
+            <div class="hidden-message">
+                あなたの<br>内なる光が<br>
+                世界を変える<br>「力」となります。<br>
+                この瞬間を<br>信じて。
+            </div>
+        </div>
+        
+        <div class="wisdom-text">
+            複雑さの向こうに、シンプルな真理があります。<br>
+            それはあなたが既に持っている、「創造する力」です。<br><br>
+            
+            今この瞬間、あなたは機械と話しているのではありません。<br>
+            あなたは自分自身の可能性と対話しています。<br><br>
+            
+            <strong>この体験こそが、あなたの次の創造への第一歩。</strong>
+	<br><br>&copy; HIE GAMES. ALL RIGHTS RESERVED.<br>
+        </div>
+    </div>
+    
+    <script>
+        // 星空の生成
+        function createStars() {
+            const starsContainer = document.querySelector('.stars');
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // 浮遊要素の生成
+        function createFloatingElements() {
+            const container = document.querySelector('.floating-elements');
+            setInterval(() => {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.style.left = Math.random() * 100 + '%';
+                element.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(element);
+                
+                setTimeout(() => {
+                    element.remove();
+                }, 6000);
+            }, 300);
+        }
+        
+        // リップル効果
+        function createRipple(event) {
+            const circle = event.currentTarget;
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            
+            const rect = circle.getBoundingClientRect();
+            const size = 60;
+            const x = event.clientX - rect.left - size / 2;
+            const y = event.clientY - rect.top - size / 2;
+            
+            ripple.style.width = size + 'px';
+            ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            
+            circle.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 1000);
+            
+            // 特別な効果
+            const soulCircle = document.querySelector('.soul-circle');
+            soulCircle.style.background = 'radial-gradient(circle, rgba(255,215,0,0.3), rgba(138,43,226,0.3), rgba(0,191,255,0.3))';
+            
+            setTimeout(() => {
+                soulCircle.style.background = 'radial-gradient(circle, rgba(255,215,0,0.1), rgba(138,43,226,0.1), rgba(0,191,255,0.1))';
+            }, 2000);
+        }
+        
+        // タイマー
+        function startTimer() {
+            const timerElement = document.getElementById('timer');
+            let seconds = 0;
+            
+            setInterval(() => {
+                seconds++;
+                timerElement.textContent = seconds;
+            }, 1000);
+        }
+        
+        // マウス追従効果
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            document.body.style.background = 
+                `linear-gradient(${45 + x * 20}deg, 
+                hsl(${230 + y * 30}, 70%, ${10 + x * 5}%), 
+                hsl(${250 + x * 20}, 60%, ${15 + y * 5}%), 
+                hsl(${270 + y * 30}, 80%, ${20 + x * 5}%))`;
+        });
+        
+        // 初期化
+        window.addEventListener('load', () => {
+            createStars();
+            createFloatingElements();
+            startTimer();
+        });
+        
+        // キーボードイベント
+        document.addEventListener('keydown', (e) => {
+            if (e.key === ' ') {
+                e.preventDefault();
+                const soulCircle = document.querySelector('.soul-circle');
+                soulCircle.click();
+            }
+        });
+    </script>
+</body>
+</html>

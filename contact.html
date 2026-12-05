@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HIE GAMESへのお問い合わせはこちらから。">
+  <meta name="robots" content="noindex">
+
+  <!-- Favicon（ロゴの肉球アイコンより。左紫=ひい、右山吹=ふみ） -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+  <title>お問い合わせ | HIE GAMES</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+<body class="contact-page">
+  <!-- ==============================================
+       Header
+       ============================================== -->
+  <header>
+    <h1 class="logo">
+      <a href="index.html">
+        <img src="images/logo/hie-games-logo-white.png" alt="HIE GAMES" data-lang-alt="header.logo_alt">
+      </a>
+    </h1>
+    <nav>
+      <button id="lang-toggle" class="lang-btn" aria-label="言語切替">
+        <span class="lang-ja active">JP</span>
+        <span class="separator">|</span>
+        <span class="lang-en">EN</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==============================================
+       Main Content
+       ============================================== -->
+  <main id="contact-main">
+    <div class="contact-container">
+      <div id="contact-intro">
+        <h2 class="contact-title" data-lang="contact.title">お問い合わせ</h2>
+        <p class="contact-lead" data-lang="contact.lead">ひいゲームズに関するお問い合わせは、こちらのフォームよりご連絡ください。<br>内容を確認のうえ、順次ご返信いたします。<br>※ご連絡の際は、スムーズな対応のため、可能な限り詳細にご記載ください。</p>
+      </div>
+
+      <form id="contact-form" action="contact.php" method="POST" novalidate>
+        <!-- スパム対策用ハニーポット（2種類：botは片方だけ回避しても、もう片方に引っかかる） -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="hp-field" aria-hidden="true">
+          <label for="hp-subject">Subject</label>
+          <input type="text" id="hp-subject" name="subject" tabindex="-1" autocomplete="off">
+        </div>
+        <!-- スパム対策用タイムスタンプ（JSでのみ値が入る。人間が読んで入力する時間も計測） -->
+        <input type="hidden" id="form-ts" name="form_ts" value="">
+
+        <!-- 入力画面 -->
+        <div id="form-fields">
+          <div class="form-group">
+            <label for="name"><span data-lang="contact.form_name">お名前</span><span class="required" data-lang="contact.form_required">必須</span></label>
+            <input type="text" id="name" name="name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email"><span data-lang="contact.form_email">メールアドレス</span><span class="required" data-lang="contact.form_required">必須</span></label>
+            <input type="email" id="email" name="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone" data-lang="contact.form_phone">電話番号（必要な場合）</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel">
+          </div>
+
+          <div class="form-group">
+            <label for="company" data-lang="contact.form_company">会社名・所属（法人やビジネスの場合）</label>
+            <input type="text" id="company" name="company" autocomplete="organization">
+          </div>
+
+          <div class="form-group">
+            <label for="category" data-lang="contact.form_category">お問い合わせ種別</label>
+            <select id="category" name="category">
+              <option value="product" data-lang="contact.form_category_product">商品やサービスに関するご質問・ご意見</option>
+              <option value="business" data-lang="contact.form_category_business">お仕事のご依頼・協業のご相談</option>
+              <option value="press" data-lang="contact.form_category_press">取材・メディア関連のお問い合わせ</option>
+              <option value="recruit" data-lang="contact.form_category_recruit">採用に関するお問い合わせ</option>
+              <option value="other" data-lang="contact.form_category_other">その他</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message"><span data-lang="contact.form_message">お問い合わせ内容</span><span class="required" data-lang="contact.form_required">必須</span></label>
+            <textarea id="message" name="message" rows="8" required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <a href="index.html" class="secondary-button" data-lang="contact.form_back">← 戻る</a>
+            <button type="button" id="review-btn" class="cta-button" data-lang="contact.form_review">確認画面へ</button>
+          </div>
+        </div>
+
+        <!-- 確認画面 -->
+        <div id="confirm-view" class="hidden">
+          <h3 class="confirm-title" data-lang="contact.confirm_title">入力内容確認</h3>
+          <p class="confirm-lead" data-lang="contact.confirm_lead">以下の内容でよろしければ「この内容で送信」を押してください。<br>内容を修正する場合は「修正する」から入力画面に戻れます。</p>
+          <dl class="confirm-list">
+            <dt data-lang="contact.form_name">お名前</dt>
+            <dd id="confirm-name"></dd>
+            <dt data-lang="contact.form_email">メールアドレス</dt>
+            <dd id="confirm-email"></dd>
+            <dt data-lang="contact.form_phone">電話番号（必要な場合）</dt>
+            <dd id="confirm-phone"></dd>
+            <dt data-lang="contact.form_company">会社名・所属（法人やビジネスの場合）</dt>
+            <dd id="confirm-company"></dd>
+            <dt data-lang="contact.form_category">お問い合わせ種別</dt>
+            <dd id="confirm-category"></dd>
+            <dt data-lang="contact.form_message">お問い合わせ内容</dt>
+            <dd id="confirm-message" class="confirm-message"></dd>
+          </dl>
+          <div class="form-actions">
+            <button type="button" id="edit-btn" class="secondary-button" data-lang="contact.form_edit">修正する</button>
+            <button type="submit" class="cta-button" data-lang="contact.form_confirm_submit">この内容で送信</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- ==============================================
+       Footer
+       ============================================== -->
+  <footer>
+    <div class="footer-content">
+      <p class="copyright">
+        © <span class="company-name" data-popup-trigger="about">HIE GAMES</span> /
+        Concept &amp; Story by <span class="creator-name" data-popup-trigger="hie"><span data-lang="footer.creator">ひい</span></span>
+        <br>ALL RIGHTS RESERVED.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==============================================
+       About us Popup
+       ============================================== -->
+  <div id="about-popup" class="popup hidden">
+    <div class="popup-overlay"></div>
+    <div class="popup-content">
+      <button class="popup-close" aria-label="閉じる">×</button>
+      <p class="popup-title" data-lang="popup.title">- About HIE GAMES -</p>
+      <p class="popup-text" data-lang="popup.about">物語を通して、つながる未来を…。<br>ひいゲームズは、<br>創作で新しい世界との出会いをつくる<br>クリエイティブスタジオです。</p>
+      <div class="popup-links">
+        <a href="https://x.com/hie_games" target="_blank" rel="noopener noreferrer" class="popup-link" aria-label="X（旧Twitter）">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>X</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================================
+       Hie Profile Popup
+       ============================================== -->
+  <div id="hie-popup" class="popup hidden">
+    <div class="popup-overlay"></div>
+    <div class="popup-content">
+      <button class="popup-close" aria-label="閉じる">×</button>
+      <p class="popup-title" data-lang="hie_popup.title">- ひい -</p>
+      <p class="popup-text" data-lang="hie_popup.about">物語やゲーム、<br>世界のことを考えています。<br>ひいゲームズ代表。<br>創作を通して、新しい世界との<br>出会いをつくっています。</p>
+      <div class="popup-links">
+        <a href="https://x.com/hie_coolkids" target="_blank" rel="noopener noreferrer" class="popup-link" aria-label="X（旧Twitter）">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>X</span>
+        </a>
+        <a href="https://note.com/hie_coolkids" target="_blank" rel="noopener noreferrer" class="popup-link" aria-label="note">
+          <svg viewBox="90 90 320 320" aria-hidden="true"><path d="m139.57,142.06c41.19,0,97.6-2.09,138.1-1.04,54.34,1.39,74.76,25.06,75.45,83.53.69,33.06,0,127.73,0,127.73h-58.79c0-82.83.35-96.5,0-122.6-.69-22.97-7.25-33.92-24.9-36.01-18.69-2.09-71.07-.35-71.07-.35v158.96h-58.79v-210.22Z"/></svg>
+          <span>note</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================================
+       送信結果 Popup（お問い合わせ送信後の結果表示）
+       ============================================== -->
+  <div id="sent-popup" class="popup hidden">
+    <div class="popup-overlay"></div>
+    <div class="popup-content">
+      <button class="popup-close" aria-label="閉じる">×</button>
+      <p class="popup-title" data-lang="contact.sent_title">送信結果</p>
+      <p class="popup-text" id="sent-success-text" data-lang="contact.sent_success_text">お問い合わせを送信しました。<br>ありがとうございます。</p>
+      <p class="popup-text hidden" id="sent-error-text" data-lang="contact.sent_error_text">送信に失敗しました。入力内容をご確認のうえ、もう一度お試しください。</p>
+    </div>
+  </div>
+
+  <!-- ==============================================
+       Scripts
+       ============================================== -->
+  <script src="js/common.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

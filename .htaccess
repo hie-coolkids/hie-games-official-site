@@ -1,0 +1,113 @@
+# ==============================================
+# HIE GAMES 公式サイト .htaccess
+# 作成日: 2026-09-06
+# 目的: ブラウザキャッシュによる「更新したのに反映されない」問題の解消
+#       ＋ 基本的なセキュリティ設定
+# ==============================================
+
+# ----------------------------------------------
+# 1. キャッシュ制御（今回の本題）
+#    HTML・CSS・JSを「毎回サーバーに確認してから使う」設定にする。
+#    ファイルが変わっていなければブラウザのキャッシュがそのまま使われる
+#    （304応答・再ダウンロードなし）ので表示速度は落ちない。
+#    ファイルが変わっていれば次の読み込みで即座に新しい内容に切り替わる。
+#    → 今後「?v=2」のようなバージョン番号を手動で覚えて付ける必要がなくなる。
+# ----------------------------------------------
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm|css|js)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # 画像・フォント・音声は今まで通り長めにキャッシュしてOK
+  # （差し替える機会が少なく、差し替え時はファイル名ごと変えることが多いため）
+  <FilesMatch "\.(png|jpe?g|gif|svg|webp|ico|woff2?|ttf|mp3|mp4)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+# ----------------------------------------------
+# 2. HTTPS強制（httpでアクセスされた場合はhttpsへ転送）
+# ----------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # www有無の統一（wwwありでアクセスされたらwwwなしへ転送）
+  # ※逆にwwwありを正としたい場合は、この2行と下のRewriteRuleの向きを入れ替えてください
+  RewriteCond %{HTTP_HOST} ^www\.hie-games\.com$ [NC]
+  RewriteRule ^(.*)$ https://hie-games.com/$1 [L,R=301]
+</IfModule>
+
+# ----------------------------------------------
+# 3. ディレクトリ一覧の非表示
+#    フォルダに直接アクセスされたとき、中のファイル一覧が
+#    丸見えにならないようにする基本的なセキュリティ設定
+# ----------------------------------------------
+Options -Indexes
+
+# ----------------------------------------------
+# 4. 基本セキュリティヘッダー
+# ----------------------------------------------
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ----------------------------------------------
+# 5. 設定ファイル・内部文書への直接アクセス禁止
+#    .htaccess自体は元々ブラウザから見えないが、念のため明示。
+#    README.md（内部向けの制作メモ）や隠しファイル・バックアップファイルも
+#    URLを直接打たれても中身が見えないようにする。
+#    lang/*.json はサイトのJSが読み込みに使うため対象外（ブロックしない）。
+# ----------------------------------------------
+<FilesMatch "(^\.htaccess$|^\.env$|^\.git|README\.md$|\.log$|\.bak$|\.sql$|\.zip$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# ----------------------------------------------
+# 6. 画像の直リンク禁止（ホットリンク対策）
+#    他サイトのページに<img>タグで直接埋め込まれて、
+#    こちらの回線・容量を消費される（＝画像だけ抜かれる）のを防ぐ。
+#    自サイトから見た画像表示・リンクを踏まない直接アクセス（参照元なし）は許可。
+# ----------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_REFERER} !^$
+  RewriteCond %{HTTP_REFERER} !^https?://(www\.)?hie-games\.com [NC]
+  RewriteRule \.(jpe?g|png|gif|webp|svg)$ - [F,NC,L]
+</IfModule>
+
+# ==============================================
+# テンプレート集（未使用・必要になったら以下のコメントを外して有効化）
+# 「あとで設定できたはず」を忘れないよう、雛形だけ用意してある。
+# ==============================================
+
+# ---- 独自404エラーページ ----
+# 404.htmlを作ってから、次の1行のコメントを外す
+# ErrorDocument 404 /404.html
+
+# ---- 特定IPからのアクセス拒否（迷惑botや荒らし対策） ----
+# <RequireAll>
+#   Require all granted
+#   Require not ip 123.123.123.123
+# </RequireAll>
+
+# ---- 特定フォルダにBasic認証をかける（公開前の作業中ページを隠す等） ----
+# 使う場合は、対象フォルダに.htpasswdを別途作成して配置する
+# <IfModule mod_auth_basic.c>
+#   AuthType Basic
+#   AuthName "Restricted"
+#   AuthUserFile /path/to/.htpasswd
+#   Require valid-user
+# </IfModule>
+
+# ---- 旧URL→新URLへの個別リダイレクト（ページ移転時） ----
+# Redirect 301 /old-page.html https://hie-games.com/new-page.html

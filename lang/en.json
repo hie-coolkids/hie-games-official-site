@@ -1,0 +1,77 @@
+{
+  "header": {
+    "logo_alt": "HIE GAMES Logo"
+  },
+  "top": {
+    "welcome": "Welcome to HIE GAMES!",
+    "message_line1": "There is nothing here.",
+    "message_line2": "But that is,",
+    "message_line3": "the silence before an unnamed story is born.",
+    "message_line4": "And,",
+    "message_line5": "the premonition before a world opens.",
+    "message_line6": "Yes...",
+    "message_line7": "Everything begins here.",
+    "button": "- Zipangu Chronos is currently closed -"
+  },
+  "gate": {
+    "title": "Eternal Archive",
+    "subtitle": "The Eternal Archive — Stories passed down through time",
+    "chronos_title": "Zipangu Chronos",
+    "chronos_subtitle": "The gates of time and space await you."
+  },
+  "works": {
+    "hajimete": {
+      "title": "The First Story of Hie and Fumi",
+      "subtitle": "ひいとふみのはじめて物語"
+    }
+  },
+  "hajimete": {
+    "title": "The First Story of Hie and Fumi",
+    "subtitle": "ひいとふみのはじめて物語",
+    "story_title": "Story",
+    "story_text": "Hie and Fumi are best friends living in the Golden Land of Zipangu. One day, they discover a mysterious door...",
+    "characters_title": "Characters",
+    "cta": "Read the Story"
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "Please use this form to contact HIE GAMES.<br>We'll review your message and reply as soon as we can.<br>*For a smoother response, please include as much detail as possible.",
+    "form_name": "Name",
+    "form_email": "Email",
+    "form_phone": "Phone (if applicable)",
+    "form_company": "Company / Organization (if applicable)",
+    "form_category": "Inquiry Type",
+    "form_category_product": "Question or feedback about our work",
+    "form_category_business": "Business inquiry / Collaboration",
+    "form_category_press": "Press / Media inquiry",
+    "form_category_recruit": "Recruitment inquiry",
+    "form_category_other": "Other",
+    "form_message": "Message",
+    "form_required": "Required",
+    "form_back": "← Back",
+    "form_review": "Review",
+    "form_submit": "Send",
+    "confirm_title": "Confirm Your Details",
+    "confirm_lead": "If everything below looks correct, please press \"Send This.\"<br>To make changes, press \"Edit\" to return to the input form.",
+    "form_edit": "Edit",
+    "form_confirm_submit": "Send This",
+    "sent_title": "Submission Result",
+    "sent_success_text": "Your message has been sent.<br>Thank you for contacting us.",
+    "sent_error_text": "Sending failed. Please check your input and try again."
+  },
+  "footer": {
+    "copyright": "© HIE GAMES / Concept & Story by Hie<br>ALL RIGHTS RESERVED.",
+    "creator": "Hie"
+  },
+  "popup": {
+    "title": "- About HIE GAMES -",
+    "about": "Connecting the future through stories...<br>HIE GAMES is a creative studio<br>that creates new encounters<br>with new worlds through creative work.",
+    "close": "Close",
+    "link_contact": "Contact"
+  },
+  "hie_popup": {
+    "title": "- Hie -",
+    "about": "Thinking about stories, games, and the world.<br>Representative of HIE GAMES.<br>Creating new encounters with new worlds<br>through creative work.",
+    "close": "Close"
+  }
+}

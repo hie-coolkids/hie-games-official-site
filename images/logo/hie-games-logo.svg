@@ -1,0 +1,41 @@
+<!-- 
+  ==============================================
+  [DUMMY LOGO] HIE GAMES ダミーロゴ
+  Version: 1.2
+  ==============================================
+  
+  差し替え手順:
+  1. このファイルを正式なロゴSVGファイルに置き換えてください
+  2. ファイル名は同じ「hie-games-logo.svg」を維持してください
+  3. 推奨サイズ: 高さ40px程度で表示されます
+  
+  ============================================== 
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50" width="200" height="50">
+  <!-- 背景（透明） -->
+  
+  <!-- ダミーロゴ：HIE GAMES テキスト -->
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4A148C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFD54F;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- メインテキスト -->
+  <text x="10" y="35" 
+        font-family="Arial, sans-serif" 
+        font-size="28" 
+        font-weight="bold" 
+        fill="url(#logoGradient)">
+    HIE GAMES
+  </text>
+  
+  <!-- ダミーマーク表示 -->
+  <rect x="0" y="0" width="200" height="50" 
+        fill="none" 
+        stroke="#FFD54F" 
+        stroke-width="1" 
+        stroke-dasharray="5,5" 
+        opacity="0.3"/>
+</svg>

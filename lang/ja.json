@@ -1,0 +1,77 @@
+{
+  "header": {
+    "logo_alt": "HIE GAMES ロゴ"
+  },
+  "top": {
+    "welcome": "ひいゲームズへ ようこそ！",
+    "message_line1": "ここには、何もありません。",
+    "message_line2": "でもそれは、",
+    "message_line3": "まだ名前のない物語が生まれる前の……、沈黙。",
+    "message_line4": "そして、",
+    "message_line5": "世界が開く前の……、予感。",
+    "message_line6": "そう……。",
+    "message_line7": "すべては、ここから始まります。",
+    "button": "- ジパング・クロノス閉鎖中 -"
+  },
+  "gate": {
+    "title": "エターナル・アーカイブ",
+    "subtitle": "永遠の記録庫 ― 時を超えて語り継がれる物語たち",
+    "chronos_title": "ジパング・クロノス",
+    "chronos_subtitle": "時空の扉が、あなたを待っています。"
+  },
+  "works": {
+    "hajimete": {
+      "title": "ひいとふみのはじめて物語",
+      "subtitle": "The First Story of Hie and Fumi"
+    }
+  },
+  "hajimete": {
+    "title": "ひいとふみのはじめて物語",
+    "subtitle": "The First Story of Hie and Fumi",
+    "story_title": "ストーリー",
+    "story_text": "ひいとふみは、黄金の国ジパングに住む仲良しコンビ。ある日、二人は不思議な扉を見つけて...",
+    "characters_title": "キャラクター",
+    "cta": "作品を読む"
+  },
+  "contact": {
+    "title": "お問い合わせ",
+    "lead": "ひいゲームズに関するお問い合わせは、こちらのフォームよりご連絡ください。<br>内容を確認のうえ、順次ご返信いたします。<br>※ご連絡の際は、スムーズな対応のため、可能な限り詳細にご記載ください。",
+    "form_name": "お名前",
+    "form_email": "メールアドレス",
+    "form_phone": "電話番号（必要な場合）",
+    "form_company": "会社名・所属（法人やビジネスの場合）",
+    "form_category": "お問い合わせ種別",
+    "form_category_product": "商品やサービスに関するご質問・ご意見",
+    "form_category_business": "お仕事のご依頼・協業のご相談",
+    "form_category_press": "取材・メディア関連のお問い合わせ",
+    "form_category_recruit": "採用に関するお問い合わせ",
+    "form_category_other": "その他",
+    "form_message": "お問い合わせ内容",
+    "form_required": "必須",
+    "form_back": "← 戻る",
+    "form_review": "確認画面へ",
+    "form_submit": "送信する",
+    "confirm_title": "入力内容確認",
+    "confirm_lead": "以下の内容でよろしければ「この内容で送信」を押してください。<br>内容を修正する場合は「修正する」から入力画面に戻れます。",
+    "form_edit": "修正する",
+    "form_confirm_submit": "この内容で送信",
+    "sent_title": "送信結果",
+    "sent_success_text": "お問い合わせを送信しました。<br>ありがとうございます。",
+    "sent_error_text": "送信に失敗しました。入力内容をご確認のうえ、もう一度お試しください。"
+  },
+  "footer": {
+    "copyright": "© HIE GAMES / Concept & Story by ひい<br>ALL RIGHTS RESERVED.",
+    "creator": "ひい"
+  },
+  "popup": {
+    "title": "- About HIE GAMES -",
+    "about": "物語を通して、つながる未来を…。<br>ひいゲームズは、<br>創作で新しい世界との出会いをつくる<br>クリエイティブスタジオです。",
+    "close": "閉じる",
+    "link_contact": "お問い合わせ"
+  },
+  "hie_popup": {
+    "title": "- ひい -",
+    "about": "物語やゲーム、<br>世界のことを考えています。<br>ひいゲームズ代表。<br>創作を通して、新しい世界との<br>出会いをつくっています。",
+    "close": "閉じる"
+  }
+}

@@ -1,0 +1,254 @@
+/* ==============================================
+   HIE GAMES - Contact Page Styles
+   Version: 1.0
+   ============================================== */
+
+body.contact-page {
+  overflow-y: auto;
+}
+
+#contact-main {
+  padding-top: calc(var(--header-height) + var(--spacing-xl));
+  padding-bottom: calc(var(--footer-height) + var(--spacing-xl));
+  padding-left: var(--spacing-md);
+  padding-right: var(--spacing-md);
+  display: flex;
+  justify-content: center;
+}
+
+.contact-container {
+  width: 100%;
+  max-width: 560px;
+}
+
+.contact-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: var(--font-size-xl);
+  color: var(--color-golden-yellow);
+  text-align: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.contact-lead {
+  text-align: left;
+  color: var(--color-stardust-white);
+  font-size: var(--font-size-sm);
+  line-height: 1.9;
+  margin-bottom: var(--spacing-lg);
+  opacity: 0.9;
+}
+
+/* ==============================================
+   Result Message
+   ============================================== */
+.contact-result {
+  text-align: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: 10px;
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-sm);
+}
+
+.contact-result.success {
+  background: rgba(0, 230, 118, 0.12);
+  border: 1px solid var(--color-aurora-green);
+  color: var(--color-aurora-green);
+}
+
+.contact-result.error {
+  background: rgba(255, 112, 67, 0.12);
+  border: 1px solid var(--color-dawn-orange);
+  color: var(--color-dawn-orange);
+}
+
+/* ==============================================
+   Form
+   ============================================== */
+#contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+#form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* ハニーポット（人間には見せない） */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: var(--font-size-xs);
+  color: var(--color-cosmic-silver);
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-group .required {
+  font-size: 0.65rem;
+  color: var(--color-midnight-blue);
+  background: var(--color-golden-yellow);
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group select,
+.form-group textarea {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(176, 190, 197, 0.3);
+  border-radius: 8px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  color: var(--color-stardust-white);
+  font-size: var(--font-size-sm);
+  transition: border-color var(--transition-normal);
+  width: 100%;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="tel"]:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-golden-yellow);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 160px;
+  line-height: 1.7;
+}
+
+.form-group select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-cosmic-silver) 50%),
+                     linear-gradient(135deg, var(--color-cosmic-silver) 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(50% - 3px), calc(100% - 12px) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* 開いた選択肢リストはOS/ブラウザ標準の白背景で描画されるため、
+   文字色を明示的に指定しないと明るい文字色（stardust-white）が
+   白背景に埋もれて読めなくなる。 */
+.form-group select option {
+  color: var(--color-midnight-blue);
+  background: var(--color-stardust-white);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: transparent;
+  border: 1px solid var(--color-cosmic-silver);
+  border-radius: 50px;
+  color: var(--color-stardust-white);
+  font-size: var(--font-size-md);
+  text-decoration: none;
+  transition: border-color var(--transition-normal), color var(--transition-normal);
+}
+
+.secondary-button:hover {
+  border-color: var(--color-golden-yellow);
+  color: var(--color-golden-yellow);
+}
+
+/* ==============================================
+   Confirm View（確認画面）
+   ============================================== */
+.confirm-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: var(--font-size-lg);
+  color: var(--color-golden-yellow);
+  text-align: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.confirm-lead {
+  text-align: left;
+  color: var(--color-stardust-white);
+  font-size: var(--font-size-sm);
+  line-height: 1.9;
+  margin-bottom: var(--spacing-lg);
+  opacity: 0.9;
+}
+
+.confirm-list {
+  display: grid;
+  grid-template-columns: auto;
+  gap: 0.25rem 0;
+  margin-bottom: var(--spacing-md);
+}
+
+.confirm-list dt {
+  font-size: var(--font-size-xs);
+  color: var(--color-cosmic-silver);
+  letter-spacing: 0.05em;
+  margin-top: var(--spacing-sm);
+}
+
+.confirm-list dd {
+  font-size: var(--font-size-sm);
+  color: var(--color-stardust-white);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(176, 190, 197, 0.2);
+  border-radius: 8px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+.confirm-list dd.confirm-message {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  min-height: 3em;
+}
+
+#contact-form .cta-button {
+  border: none;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+#contact-form .cta-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==============================================
+   Responsive
+   ============================================== */
+@media (max-width: 767px) {
+  .contact-title {
+    font-size: var(--font-size-lg);
+  }
+}
